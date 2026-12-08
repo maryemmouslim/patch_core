@@ -1,0 +1,5 @@
+question,mesure,verdict
+QR3,B2 (instance) > vanilla en AUROC : p = 0.091 ; B3 < vanilla en |FPR - α| : p = 6.7e-30,rejetée
+GO/NO-GO 2,AUROC vanilla 0.937 -> b2b 0.956 ; |FPR - α| vanilla 0.551 -> b2b+b3 0.093,GO
+QR4,"écart-type de l'AUROC de B2a entre 5 tirages : n=1 0.045, n=5 0.031, n=20 0.007 ; AUROC B2a : n=1 0.716, n=5 0.892, n=20 0.951 (vanilla 0.945) ; B3 impossible sous n=9 (α=0.1) ; fausses alarmes b2b+b3 : n=20 0.16, n=50 0.17","soutenue en partie : la variance explose bien sous 20 images, mais 5 ne suffisent pas (B2a pire que vanilla, B3 impossible) : il faut n ≥ 20"
+QR5,"surcoût p95 de B2 : +7.3% ; B3 : 0 à l'inférence (seuil seul), calibration 2.2 s ; B1 : construction 117 s vs 56 s (x2.1), banque de même taille (budget égal)",rejetée (surcoût > 5 %)

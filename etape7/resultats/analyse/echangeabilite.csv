@@ -1,0 +1,16 @@
+category,fpr,probleme
+leather,0.781,True
+carpet,0.5,True
+wood,0.421,True
+zipper,0.312,True
+screw,0.195,False
+grid,0.143,False
+metal_nut,0.136,False
+transistor,0.133,False
+bottle,0.1,False
+pill,0.077,False
+hazelnut,0.075,False
+tile,0.03,False
+capsule,0.0,False
+cable,0.0,False
+toothbrush,0.0,False

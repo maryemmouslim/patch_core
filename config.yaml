@@ -1,0 +1,71 @@
+# Paramètres du projet LightShift-PatchCore (complétés à chaque étape).
+
+data_root: mvtec_anomaly_detection
+
+# --- Étape 2 : découpage des données (fixé une fois pour toutes) ---
+split_file: etape2/split.csv
+split_seed: 0
+calib_size: 50          # images train/good mises de côté pour la calibration (au plus 1/3 du train)
+
+# --- Prétraitement (comme PatchCore) ---
+image_size: 256         # redimensionnement
+crop: 224               # recadrage central
+batch_size: 8
+
+# --- PatchCore ---
+patchcore:
+  layers: [layer2, layer3]
+  embed_dim: 1024
+  coreset: 0.10         # 10 % des patchs gardés dans la banque
+  neighbors: 9          # repondération du score image (article)
+  sigma: 4              # lissage des cartes de chaleur
+  seed: 0
+
+alpha: 0.1              # taux de fausses alarmes visé (contrôle du seuil source)
+
+# --- GO/NO-GO 1 ---
+reproduction_categories: [bottle, carpet, screw]
+# AUROC image publiés (en points) pour PatchCore-10 % (WideResNet-50, 224 px), tableau par catégorie
+# de l'annexe de l'article (arXiv 2106.08265, tableau S1).
+# ⚠ PROVISOIRE : valeurs lues dans un résumé automatique de la page, pas dans le tableau lui-même.
+#   À VÉRIFIER dans le PDF avant de valider le GO/NO-GO 1.
+#   Pour information, PatchCore-1 % : bottle 100, carpet 98.0, screw 96.4 (confirmé par deux sources).
+published_image_auroc: {bottle: 100.0, carpet: 98.7, screw: 97.0}
+
+# --- Étape 3 : étude pilote (PatchCore sans correction sous changement d'éclairage) ---
+pilot_categories: [bottle, carpet, screw]
+pilot_families: [gamma, brightness, contrast, temperature, shading]
+pilot_levels: [1, 2, 3, 4, 5]     # étude diagnostique : aucun paramètre n'est réglé ici
+qr1_min_spearman: 0.5             # critère de rejet de QR1 fixé à l'étape 1
+
+# --- Étape 4 : B2 (alignement) et B3 (seuil conforme), choix de la variante B2 ---
+val_levels: [2, 4]                # niveaux de VALIDATION : seuls niveaux utilisés pour choisir
+test_levels: [1, 3, 5]            # niveaux de TEST : jamais regardés avant l'évaluation finale
+n_target: 20                      # images normales du nouvel éclairage disponibles (tirées du lot calib)
+coral_shrinkage: 0.1              # régularisation de la covariance (CORAL)
+source_sample: 20000              # patchs bruts gardés pour les statistiques source
+proposed_b2: instance             # choisi à l'étape 4 (meilleure AUROC moyenne sur la validation : 0,969)
+
+# --- Étape 5 : B1 (banque invariante) ---
+b1_families: [gamma, brightness, contrast, temperature, shading]
+b1_copies: 1                      # copies ré-éclairées par image de la banque (15 Go de RAM, pas de GPU)
+b1_level_range: [0.5, 5.0]        # niveau tiré au hasard sur un intervalle continu (le test : niveaux entiers)
+b1_seed: 1                        # différente de la graine des décalages de test (0)
+
+# --- Étape 6 : expériences complètes (niveaux de TEST), ablations, courbe en n, coût ---
+all_categories: [bottle, cable, capsule, carpet, grid, hazelnut, leather, metal_nut, pill, screw, tile,
+                 toothbrush, transistor, wood, zipper]
+main_coreset: 0.01                # 1 % : seul budget tenable sur CPU pour 15 catégories (PatchCore-1 % ≈ 10 %)
+main_setups: [vanilla, b1, b2a, b2b, b2c, b1+b2b]   # chacun avec seuil source et seuil B3 (+b3)
+seeds: [0, 1, 2]                  # graines : coreset, copies B1, tirage des images cibles
+n_curve: [0, 1, 5, 20, 50]        # QR4
+n_draws: 5
+ablation_level: 3                 # ablations : niveau de test intermédiaire, toutes les familles
+ablation_coresets: [0.01, 0.10, 0.25]
+ablation_large_coreset_categories: [bottle]   # coreset 25 % : trop lent sur CPU pour carpet et screw
+bootstrap: 2000
+
+# --- Étape 7 : limites ---
+geometric_families: [blur, perspective]
+drift_pairs: [[1, 3], [1, 5], [3, 5]]   # B3 calibré au niveau a, éclairage qui continue de dériver jusqu'au niveau b
+rd_epochs: 30                     # Reverse Distillation réduite (CPU) ; l'article : 200 époques sur GPU

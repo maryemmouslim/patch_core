@@ -1,0 +1,2 @@
+variante_choisie,mode,auroc_validation,gain_auroc_vs_vanilla,fpr_b3_moyen,alpha
+b2b,instance,0.969,0.02,0.327,0.1

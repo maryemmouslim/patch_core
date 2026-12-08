@@ -1,0 +1,16 @@
+category,bank,calib,test_good,test_defect,defect_types
+bottle,159,50,20,63,"broken_large, broken_small, contamination"
+cable,174,50,58,92,"bent_wire, cable_swap, combined, cut_inner_insulation, cut_outer_insulation, missing_cable, missing_wire, poke_insulation"
+capsule,169,50,23,109,"crack, faulty_imprint, poke, scratch, squeeze"
+carpet,230,50,28,89,"color, cut, hole, metal_contamination, thread"
+grid,214,50,21,57,"bent, broken, glue, metal_contamination, thread"
+hazelnut,341,50,40,70,"crack, cut, hole, print"
+leather,195,50,32,92,"color, cut, fold, glue, poke"
+metal_nut,170,50,22,93,"bent, color, flip, scratch"
+pill,217,50,26,141,"color, combined, contamination, crack, faulty_imprint, pill_type, scratch"
+screw,270,50,41,119,"manipulated_front, scratch_head, scratch_neck, thread_side, thread_top"
+tile,180,50,33,84,"crack, glue_strip, gray_stroke, oil, rough"
+toothbrush,40,20,12,30,defective
+transistor,163,50,60,40,"bent_lead, cut_lead, damaged_case, misplaced"
+wood,197,50,19,60,"color, combined, hole, liquid, scratch"
+zipper,190,50,32,119,"broken_teeth, combined, fabric_border, fabric_interior, rough, split_teeth, squeezed_teeth"

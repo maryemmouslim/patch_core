@@ -1,0 +1,20 @@
+# docker compose up --build   ->  API : http://localhost:8000/docs   application : http://localhost:8501
+services:
+  api:
+    build: .
+    ports: ["8000:8000"]
+    environment: [LIGHTSHIFT_CATEGORY=bottle]
+    volumes:
+      - ./mvtec_anomaly_detection:/app/mvtec_anomaly_detection:ro
+      - ./modeles:/app/modeles
+      - torch-cache:/root/.cache/torch
+  app:
+    build: .
+    command: ["streamlit", "run", "app/app.py", "--server.address=0.0.0.0", "--server.port=8501"]
+    ports: ["8501:8501"]
+    volumes:
+      - ./mvtec_anomaly_detection:/app/mvtec_anomaly_detection:ro
+      - ./modeles:/app/modeles
+      - torch-cache:/root/.cache/torch
+volumes:
+  torch-cache:

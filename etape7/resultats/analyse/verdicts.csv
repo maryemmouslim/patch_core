@@ -1,0 +1,2 @@
+question,mesure,verdict
+QR6,"part de la perte d'AUROC rattrapée par b2b+b3 (médiane) : photométrique 0.49 (92 conditions), géométrique -0.00 (71 conditions)",soutenue (la méthode récupère moins sous flou/perspective)

@@ -1,0 +1,13 @@
+comparaison,metrique,hypothese,moyenne_a,moyenne_b,ecart,a_meilleur_dans,p_value,significatif_5pc
+b2a vs vanilla,image_auroc,b2a > vanilla,0.9619,0.9369,0.025,119/225,4.72395665945978e-06,True
+b2b vs vanilla,image_auroc,b2b > vanilla,0.9563,0.9369,0.0195,109/225,0.09060689825157642,False
+b2c vs vanilla,image_auroc,b2c > vanilla,0.9048,0.9369,-0.032,86/225,0.9983421261901139,False
+b1 vs vanilla,image_auroc,b1 > vanilla,0.9736,0.9369,0.0367,134/225,2.035136172979071e-08,True
+b1+b2b vs b2b,image_auroc,b1+b2b > b2b,0.9734,0.9563,0.0171,138/225,7.056579421659352e-09,True
+b3 vs vanilla,fpr_gap,b3 < vanilla,0.1265,0.5513,-0.4247,170/225,6.66013424372869e-30,True
+b2b+b3 vs vanilla,fpr_gap,b2b+b3 < vanilla,0.0927,0.5513,-0.4586,184/225,2.974141509722256e-32,True
+b2b vs vanilla,fpr_gap,b2b < vanilla,0.3725,0.5513,-0.1788,137/225,2.2325434906510135e-20,True
+b2b+b3 vs vanilla,f1,b2b+b3 > vanilla,0.9056,0.8912,0.0144,142/225,1.1273322210487358e-07,True
+b2b+b3 vs b3,f1,b2b+b3 > b3,0.9056,0.8724,0.0332,123/225,0.00020085457928415215,True
+b1+b2b+b3 vs b2b+b3,f1,b1+b2b+b3 > b2b+b3,0.9282,0.9056,0.0226,123/225,0.02005844293761114,True
+b2b+b3 vs vanilla,au_pro,b2b+b3 > vanilla,0.8823,0.8318,0.0505,162/225,1.06724709025072e-14,True

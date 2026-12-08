@@ -1,0 +1,2 @@
+variante_choisie,mode,auroc_validation,gain_auroc_vs_vanilla,fpr_b3_moyen,alpha
+b2a,adabn,0.985,0.047,0.14,0.1

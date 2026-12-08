@@ -1,0 +1,8 @@
+.venv*
+.git
+mvtec_anomaly_detection
+mlruns
+modeles
+logs
+**/__pycache__
+.pytest_cache

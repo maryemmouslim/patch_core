@@ -1,0 +1,3 @@
+question,mesure,verdict
+QR1,"Spearman dérive/perte d'AUROC : layer2 0.392, layer3 0.482",rejetée (ρ < seuil)
+QR2,niveau 5 : baisse AUROC 0.090 vs baisse F1 seuil source 0.097,soutenue

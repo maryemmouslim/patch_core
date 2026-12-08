@@ -1,0 +1,8 @@
+,image_auroc,image_auroc,au_pro,au_pro,fpr,fpr
+condition,décalée,origine,décalée,origine,décalée,origine
+method,,,,,,
+b2b+b3,0.945,0.975,0.904,0.912,0.197,0.195
+b3,0.93,0.977,0.865,0.928,0.271,0.249
+rd,0.797,0.82,0.914,0.925,0.16,0.089
+rd+b3,0.797,0.82,0.914,0.925,0.097,0.082
+vanilla,0.93,0.977,0.865,0.928,0.794,0.265

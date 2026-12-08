@@ -1,0 +1,17 @@
+couche,perte,category,spearman,p_value,points
+layer2,image_auroc_drop,toutes,0.392,0.0005,75
+layer2,image_auroc_drop,bottle,0.642,0.0005,25
+layer2,image_auroc_drop,carpet,0.954,0.0,25
+layer2,image_auroc_drop,screw,0.115,0.5828,25
+layer2,au_pro_drop,toutes,0.39,0.0005,75
+layer2,au_pro_drop,bottle,0.813,0.0,25
+layer2,au_pro_drop,carpet,0.898,0.0,25
+layer2,au_pro_drop,screw,0.342,0.0939,25
+layer3,image_auroc_drop,toutes,0.482,0.0,75
+layer3,image_auroc_drop,bottle,0.654,0.0004,25
+layer3,image_auroc_drop,carpet,0.921,0.0,25
+layer3,image_auroc_drop,screw,0.257,0.2151,25
+layer3,au_pro_drop,toutes,0.58,0.0,75
+layer3,au_pro_drop,bottle,0.808,0.0,25
+layer3,au_pro_drop,carpet,0.892,0.0,25
+layer3,au_pro_drop,screw,0.483,0.0144,25
